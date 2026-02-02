@@ -1,0 +1,63 @@
+/* Engineer with Taste - Motion & Interaction System */
+
+/* Base transition rules - only specific properties */
+* {
+  transition-property: color, border-color, background-color, opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Disable transitions for layout-affecting properties */
+button, a, [role="button"] {
+  transition: color 150ms, border-color 150ms, background-color 150ms, transform 150ms;
+}
+
+/* Anchor smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* Remove default link styling */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Focus states (accessibility-first) */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #ff6b35;
+  outline-offset: 2px;
+}
+
+/* Smooth image loading */
+img {
+  display: block;
+}
+
+/* Remove button default styling */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Selection highlighting with accent color */
+::selection {
+  background-color: #ff6b35;
+  color: #000000;
+}
+
+::-moz-selection {
+  background-color: #ff6b35;
+  color: #000000;
+}
+
