@@ -8,7 +8,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  cursor: none;
   background-color: #000000;
 }
 
@@ -20,69 +20,94 @@ body {
   color: #f1f5f9;
   line-height: 1.5;
   overflow-x: hidden;
+  cursor: none;
 }
 
-/* Premium Dark Theme Grid Background */
-.bg-grid {
+a, button, input, select, textarea {
+  cursor: none;
+}
+
+/* Magnetic Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background-color: #06b6d4; /* Cyan */
+  box-shadow: 0 0 20px 5px rgba(168, 85, 247, 0.5); /* Purple glow */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor.hovering {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(236, 72, 153, 0.3); /* Pink transparent on hover */
+  border: 1px solid #ec4899;
+}
+
+/* Cinematic Noise Overlay */
+.noise-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: -1;
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Lenis required CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
   pointer-events: none;
 }
 
-/* Glassmorphism utility */
-.glass {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Typography Overrides for Brutalist Style */
+h1, h2, h3, h4, h5, h6 {
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
 }
 
-.glass-card {
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.3) 0%, rgba(15, 23, 42, 0.5) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+.text-massive {
+  font-size: clamp(4rem, 15vw, 16rem);
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-/* Animated gradient text utility */
-.text-gradient-neon {
-  background: linear-gradient(to right, #06b6d4, #a855f7, #06b6d4);
-  background-size: 200% auto;
+.text-outline {
   color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: textShimmer 3s linear infinite;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
 }
 
-@keyframes textShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
-/* Minimal scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
 ::selection {
-  background: rgba(6, 182, 212, 0.3);
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }

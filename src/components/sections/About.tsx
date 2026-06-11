@@ -1,42 +1,28 @@
 import React from 'react';
 import { Section } from '../ui/Section';
-import { Card } from '../ui/Card';
+import { motion } from 'framer-motion';
 
 export const About: React.FC = () => {
-  const stats = [
-    { label: 'Projects Shipped', value: '3' },
-    { label: 'Years Building', value: '2+' },
-    { label: 'Technologies', value: '8+' }
-  ];
+  const text = "I AM A FULL STACK ENGINEER OBSESSED WITH BUILDING HIGH-PERFORMANCE, INTERACTIVE WEB EXPERIENCES. I BLEND CREATIVE DESIGN WITH ROBUST ARCHITECTURE.";
+  const words = text.split(" ");
 
   return (
-    <Section 
-      id="about" 
-      title="ABOUT"
-      subtitle="Proven track record of shipping production-ready applications"
-      variant="default"
-    >
-      <div className="grid md:grid-cols-3 gap-6 mb-16">
-        {stats.map((stat, index) => (
-          <Card key={index} hover={false} variant="secondary" className="text-center">
-            <div className="text-4xl font-bold text-secondary-500 mb-3">{stat.value}</div>
-            <div className="text-slate-400 font-semibold uppercase text-sm tracking-wider">{stat.label}</div>
-          </Card>
-        ))}
-      </div>
-
-      <div className="max-w-3xl">
-        <div className="space-y-6 text-slate-300 leading-relaxed">
-          <p>
-            I'm a full-stack developer focused on building high-quality web applications with React, TypeScript, and Python. Over the past 2+ years, I've shipped multiple production projects and consistently delivered clean, maintainable code.
-          </p>
-          <p>
-            My approach combines solid engineering fundamentals with attention to user experience. I thrive on solving real problems and take pride in code that works well and lasts.
-          </p>
-          <p className="text-secondary-500 font-medium border-l-2 border-secondary-500 pl-4">
-            Currently interested in: Full-stack development, backend systems, and building products that matter.
-          </p>
-        </div>
+    <Section id="about" title="">
+      <div className="flex justify-center items-center py-20 lg:py-40">
+        <h2 className="text-4xl md:text-6xl lg:text-[6rem] font-black text-white leading-[1.1] tracking-tighter max-w-7xl text-center uppercase mix-blend-difference hover-target">
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0.1, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className={`inline-block mr-4 md:mr-6 lg:mr-8 ${word === "HIGH-PERFORMANCE," || word === "INTERACTIVE" || word === "CREATIVE" ? 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 drop-shadow-[0_0_20px_rgba(168,85,247,0.3)]' : ''}`}
+            >
+              {word}
+            </motion.span>
+          ))}
+        </h2>
       </div>
     </Section>
   );

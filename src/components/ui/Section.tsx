@@ -7,52 +7,33 @@ interface SectionProps {
   subtitle?: string;
   children: React.ReactNode;
   className?: string;
-  variant?: 'default' | 'featured' | 'compact';
+  variant?: string;
 }
 
 export const Section: React.FC<SectionProps> = ({ 
   id, 
   title, 
-  subtitle, 
   children, 
   className = '',
-  variant = 'default',
 }) => {
-  const spacing = {
-    default: 'py-24 md:py-32',
-    featured: 'py-32 md:py-40',
-    compact: 'py-16 md:py-24',
-  };
-  
   return (
-    <section id={id} className={`${spacing[variant]} relative ${className}`}>
-      <div className="container mx-auto px-4 max-w-6xl">
+    <section id={id} className={`py-32 relative border-t border-slate-900 ${className}`}>
+      <div className="container mx-auto px-4">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-          className="mb-16"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-24"
         >
-          <h2 className="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tighter">
+          <h2 className="text-6xl md:text-8xl lg:text-9xl font-extrabold text-white tracking-tighter uppercase leading-none mix-blend-difference">
             {title}
           </h2>
-          {subtitle && (
-            <p className="text-lg text-slate-400 max-w-2xl font-light leading-relaxed">
-              {subtitle}
-            </p>
-          )}
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mt-8 rounded-full"></div>
         </motion.div>
         
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.7, delay: 0.1, type: "spring", stiffness: 100 }}
-        >
+        <div className="relative">
           {children}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

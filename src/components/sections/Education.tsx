@@ -1,30 +1,61 @@
 import React from 'react';
 import { Section } from '../ui/Section';
+import { education } from '../../data/education';
+import { motion } from 'framer-motion';
 
 export const Education: React.FC = () => {
   return (
-    <Section 
-      id="education" 
-      title="EDUCATION"
-      variant="default"
-    >
-      <div className="max-w-2xl space-y-8 text-slate-300">
-        <div className="pb-8 border-b border-slate-800">
-          <h3 className="text-xl font-bold text-white mb-1">Norton University</h3>
-          <p className="text-secondary-500 font-semibold uppercase text-sm tracking-wider mb-2">B.S. in Software Development (In Progress)</p>
-          <p className="text-slate-400 text-sm">Building CS fundamentals and software engineering practices</p>
-        </div>
-        
-        <div className="pb-8 border-b border-slate-800">
-          <h3 className="text-xl font-bold text-white mb-1">ITC (Institute of Telecommunications & Computing)</h3>
-          <p className="text-secondary-500 font-semibold uppercase text-sm tracking-wider mb-2">Telecommunications & Network Engineering</p>
-          <p className="text-slate-400 text-sm">Foundation in system design and infrastructure</p>
-        </div>
+    <Section id="education" title="EDUCATION">
+      <div className="relative mt-20 lg:mt-40">
+        {/* The drawing line */}
+        <motion.div 
+          initial={{ height: 0 }}
+          whileInView={{ height: '100%' }}
+          viewport={{ once: true }}
+          transition={{ duration: 2, ease: "circOut" }}
+          className="absolute left-0 lg:left-1/2 top-0 w-1 bg-gradient-to-b from-cyan-500 via-purple-500 to-pink-500 z-0 origin-top opacity-50"
+        />
 
-        <div>
-          <p className="text-sm text-slate-400 italic">
-            🏆 2022 Gold Medal winner in the 21st Century Youth Achievement Competition for STEM and Environmental Applications
-          </p>
+        <div className="flex flex-col gap-24 relative z-10">
+          {education.map((edu, index) => {
+            const isEven = index % 2 === 0;
+            return (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, y: 100 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-20%" }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className={`flex flex-col lg:flex-row w-full ${isEven ? 'lg:flex-row-reverse' : ''}`}
+              >
+                <div className="hidden lg:block lg:w-1/2" />
+                <div className={`lg:w-1/2 ${isEven ? 'lg:pr-24 text-left lg:text-right' : 'lg:pl-24 text-left'} pl-12 relative`}>
+                  
+                  {/* Glowing Node */}
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className={`absolute top-2 ${isEven ? 'left-[-4.5px] lg:right-[-8px] lg:left-auto' : 'left-[-4.5px] lg:left-[-8px]'} w-5 h-5 rounded-full bg-pink-500 shadow-[0_0_30px_rgba(236,72,153,1)] z-20`} 
+                  />
+
+                  <h3 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter mb-2 hover-target mix-blend-difference">{edu.degree}</h3>
+                  <h4 className="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4">{edu.institution}</h4>
+                  
+                  <div className="text-pink-400 font-mono text-sm tracking-widest mb-8 uppercase bg-pink-500/10 inline-block px-4 py-2 rounded-full border border-pink-500/20">
+                    {edu.startDate} - {edu.endDate || 'Present'}
+                  </div>
+
+                  {edu.description && (
+                    <p className={`text-slate-300 text-xl font-light leading-relaxed max-w-2xl ${isEven ? 'lg:ml-auto lg:text-right' : ''}`}>
+                      {edu.description}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </Section>
