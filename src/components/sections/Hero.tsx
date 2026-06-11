@@ -1,105 +1,121 @@
 import React from 'react';
 import { Github, Mail, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export const Hero: React.FC = () => {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-between bg-black pt-20 pb-20 overflow-hidden">
-      <div className="container mx-auto px-4 flex items-center justify-between gap-12">
-        {/* Left Content - Asymmetric */}
+    <section id="hero" className="min-h-screen flex items-center justify-between pt-20 pb-20 relative overflow-hidden">
+      <div className="container mx-auto px-4 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 relative z-10">
+        
+        {/* Left Content */}
         <div className="flex-1 max-w-2xl">
-          {/* Nameplate */}
-          <div className="mb-8 animate-slide-left">
-            <p className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">
-              Seng Sok Ang
-            </p>
-          </div>
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="mb-6"
+          >
+            <span className="px-4 py-2 rounded-full border border-slate-800 bg-slate-900/50 text-sm font-medium text-slate-300 backdrop-blur-md">
+              Available for new opportunities
+            </span>
+          </motion.div>
 
-          {/* Main Headline with Orange Accent */}
-          <div className="mb-8 animate-slide-left-delay-1">
-            <h1 className="text-6xl md:text-7xl font-bold text-white leading-tight tracking-tight mb-4">
-              I build{' '}
-              <span className="text-secondary-500">web</span> applications
+          <div className="mb-8">
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, type: 'spring', damping: 20 }}
+              className="text-6xl md:text-8xl font-extrabold text-white leading-tight tracking-tighter mb-6"
+            >
+              Building the{' '}
               <br />
-              that <span className="text-secondary-500">work</span>.
-            </h1>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400">
+                Future Web.
+              </span>
+            </motion.h1>
           </div>
 
-          {/* Subtitle - Slate gray, descriptive */}
-          <p className="text-lg md:text-xl text-slate-400 mb-12 leading-relaxed max-w-xl animate-fade-in-delay-2">
-            2+ years shipping production React & Python. Shipped NKH WebApp, TechAdvisor, and Myboo. Focused on clean code, real results, and user experience.
-          </p>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-xl text-slate-400 mb-10 leading-relaxed max-w-xl font-light"
+          >
+            I'm <strong className="text-white font-medium">Seng Sok Ang</strong>, a Full-stack Developer focused on creating scalable, elegant web applications that deliver exceptional user experiences.
+          </motion.p>
 
-          {/* CTA Buttons - Asymmetric Layout */}
-          <div className="flex flex-col gap-4 animate-fade-in-delay-3">
-            <a 
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-4"
+          >
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               href="#projects" 
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary-500 text-black font-semibold rounded-lg hover:bg-secondary-600 transition-all duration-200 group w-fit"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-slate-200 transition-colors duration-200 w-fit shadow-[0_0_40px_rgba(255,255,255,0.2)]"
             >
-              View My Work
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </a>
-            <div className="flex gap-3">
-              <a 
+              View Projects
+              <ArrowRight size={18} />
+            </motion.a>
+            <div className="flex gap-4">
+              <motion.a 
+                whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.1)' }}
+                whileTap={{ scale: 0.95 }}
                 href="https://github.com/SUPxZERO" 
-                className="inline-flex items-center px-6 py-3 border-2 border-white text-white font-medium rounded-lg hover:bg-white/5 hover:border-secondary-500 transition-all duration-200"
+                className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-slate-800 bg-slate-900/50 text-white transition-colors"
               >
-                GitHub
-              </a>
-              <a 
+                <Github size={22} />
+              </motion.a>
+              <motion.a 
+                whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.1)' }}
+                whileTap={{ scale: 0.95 }}
                 href="mailto:sengsokang093@gmail.com" 
-                className="inline-flex items-center px-6 py-3 border-2 border-white text-white font-medium rounded-lg hover:bg-white/5 hover:border-secondary-500 transition-all duration-200"
+                className="inline-flex items-center justify-center w-14 h-14 rounded-full border border-slate-800 bg-slate-900/50 text-white transition-colors"
               >
-                Email
-              </a>
+                <Mail size={22} />
+              </motion.a>
             </div>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex gap-6 mt-12 text-slate-400 animate-fade-in-delay-4">
-            <a 
-              href="https://github.com/SUPxZERO" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="hover:text-secondary-500 transition-colors duration-200" 
-              title="GitHub Profile" 
-              aria-label="GitHub Profile"
-            >
-              <Github size={24} />
-            </a>
-            <a 
-              href="mailto:sengsokang093@gmail.com" 
-              className="hover:text-secondary-500 transition-colors duration-200" 
-              title="Send Email" 
-              aria-label="Send Email"
-            >
-              <Mail size={24} />
-            </a>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Right Visual Element - Offset Grid Pattern */}
-        <div className="hidden lg:flex flex-1 items-center justify-end">
-          <div className="relative w-96 h-96 animate-scale-up-delay-1">
-            {/* Large visual block with accent */}
-            <div className="absolute inset-0 bg-slate-900 border-2 border-slate-700 rounded-2xl overflow-hidden">
-              {/* Accent accent corner */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-secondary-500/10 border-l-2 border-b-2 border-secondary-500 rounded-bl-2xl"></div>
-              
-              {/* Code-like pattern for tech credibility */}
-              <div className="p-8 font-mono text-sm text-slate-500 space-y-4 pt-16">
-                <div className="text-slate-400">{'> react + typescript'}</div>
-                <div className="text-secondary-500">{'✓ Production Ready'}</div>
-                <div className="text-slate-400">{'> python backend'}</div>
-                <div className="text-secondary-500">{'✓ Shipped 3x'}</div>
-                <div className="text-slate-400">{'> full-stack'}</div>
-                <div className="text-secondary-500">{'✓ Real Projects'}</div>
-              </div>
+        {/* Right Visual Element - Profile Image */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
+          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 1, delay: 0.2, type: "spring" }}
+          className="lg:flex-1 flex justify-center lg:justify-end w-full"
+        >
+          <div className="relative w-72 h-72 md:w-96 md:h-96 mt-12 lg:mt-0">
+            {/* Glow effect behind image */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/30 to-cyan-500/30 rounded-full blur-[80px] -z-10 animate-pulse"></div>
+            
+            {/* Image Container */}
+            <div className="w-full h-full rounded-[2rem] overflow-hidden border border-slate-800/60 p-2 bg-slate-900/30 backdrop-blur-xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+              <img 
+                src="/assets/profile.jpg" 
+                alt="Seng Sok Ang" 
+                className="w-full h-full object-cover rounded-xl"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = 'https://avatars.githubusercontent.com/u/101006093?v=4';
+                }}
+              />
             </div>
-
-            {/* Subtle glow effect */}
-            <div className="absolute -inset-2 bg-secondary-500/5 rounded-3xl blur-3xl -z-10"></div>
+            
+            {/* Floating Badge */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.5 }}
+              className="absolute -bottom-6 -left-6 bg-slate-900 border border-slate-700 px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 backdrop-blur-md"
+            >
+              <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+              <span className="text-sm font-medium text-slate-200">Open to Work</span>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
+
       </div>
     </section>
   );

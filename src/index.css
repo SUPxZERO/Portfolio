@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
 
 * {
   margin: 0;
@@ -8,6 +9,7 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #000000;
 }
 
 body {
@@ -15,116 +17,72 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #000000;
-  color: #f5f5f5;
+  color: #f1f5f9;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.9em;
+/* Premium Dark Theme Grid Background */
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  pointer-events: none;
 }
 
-/* Typography scale from Tailwind config */
-h1 {
-  font-size: 4.5rem;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-h2 {
-  font-size: 3.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.glass-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.3) 0%, rgba(15, 23, 42, 0.5) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
-h3 {
-  font-size: 2.25rem;
-  line-height: 1.3;
-  font-weight: 700;
+/* Animated gradient text utility */
+.text-gradient-neon {
+  background: linear-gradient(to right, #06b6d4, #a855f7, #06b6d4);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShimmer 3s linear infinite;
 }
 
-h4 {
-  font-size: 1.75rem;
-  line-height: 1.4;
-  font-weight: 600;
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
-p {
-  color: #cbd5e1;
-}
-
-/* Minimal scrollbar - dark theme */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: #000000;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 5px;
-  border: 2px solid #000000;
+  background: #1e293b;
+  border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #334155;
 }
-
-/* Selection styling - warm orange */
 ::selection {
-  background: #ff6b35;
-  color: #000000;
-}
-
-::-moz-selection {
-  background: #ff6b35;
-  color: #000000;
-}
-
-/* Firefox scrollbar */
-* {
-  scrollbar-color: #334155 #000000;
-  scrollbar-width: thin;
-}
-
-/* Container max-width management */
-.container {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 640px) {
-  .container {
-    max-width: 640px;
-  }
-}
-
-@media (min-width: 768px) {
-  .container {
-    max-width: 768px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    max-width: 1024px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .container {
-    max-width: 1280px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .container {
-    max-width: 1536px;
-  }
+  background: rgba(6, 182, 212, 0.3);
+  color: #ffffff;
 }
