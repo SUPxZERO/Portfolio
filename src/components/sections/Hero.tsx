@@ -94,7 +94,7 @@ export const Hero: React.FC = () => {
             {/* Image Container */}
             <div className="w-full h-full rounded-[2rem] overflow-hidden border border-slate-800/60 p-2 bg-slate-900/30 backdrop-blur-xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
               <img 
-                src="/assets/profile.jpg" 
+                src="/assets/photo_2026-02-24_20-29-17.jpg" 
                 alt="Seng Sok Ang" 
                 className="w-full h-full object-cover rounded-xl"
                 onError={(e) => {
