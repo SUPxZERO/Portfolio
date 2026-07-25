@@ -23,6 +23,46 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'mart-2500',
+    title: 'Mart 2500 (POS System)',
+    description: 'Retail POS system heavily optimized for offline functionality and uninterrupted business operations.',
+    longDescription: 'Architected and deployed a retail POS system heavily optimized for offline functionality, ensuring uninterrupted business operations during network instability. Managed database migrations, local transactional logic, and data syncing protocols to maintain strict data integrity across retail hardware.',
+    problemStatement: 'Ensuring uninterrupted POS business operations during network instability with local-first architecture.',
+    outcome: 'Deployed robust offline-first POS architecture with seamless data syncing and strict data integrity.',
+    yourRole: 'System Architect & Developer',
+    techStack: ['JavaScript', 'HTML/CSS', 'SQLite', 'Web'],
+    features: [
+      'Offline-first functionality',
+      'Local transactional logic',
+      'Data syncing protocols'
+    ],
+    githubUrl: 'https://github.com/SUPxZERO/Mart-2500',
+    imageUrl: '/assets/mart-2500.png',
+    category: 'web',
+    featured: true,
+    lastUpdated: '2025 - Present'
+  },
+  {
+    id: 'num-mea',
+    title: 'Num Mea',
+    description: 'Platform database architecture and support focused on data integrity and fast retrieval workflows.',
+    longDescription: 'Managed the application\'s database architecture, ensuring secure data storage and accurate transactional processing. Troubleshot critical system errors and optimized data retrieval workflows to improve the overall speed and reliability of the platform.',
+    problemStatement: 'Needed secure data storage, accurate transactional processing, and optimized data retrieval for client operations.',
+    outcome: 'Improved overall speed and reliability of the platform with robust data integrity and workflow optimization.',
+    yourRole: 'Technical Support & Database Integrator',
+    techStack: ['Database Architecture', 'SQL', 'System Admin'],
+    features: [
+      'Secure data storage',
+      'Accurate transactional processing',
+      'Optimized data retrieval'
+    ],
+    githubUrl: 'https://github.com/SUPxZERO',
+    imageUrl: '/assets/num_mea.png',
+    category: 'fullstack',
+    featured: true,
+    lastUpdated: '2026 - Present'
+  },
+  {
     id: 'nkh-webapp',
     title: 'NKH WebApp',
     description: 'Full-stack task management application with modern React architecture',
@@ -59,7 +99,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/SUPxZERO/TechAdvisor',
     imageUrl: '/assets/techadvisor.png',
     category: 'python',
-    featured: true,
+    featured: false,
     lastUpdated: 'Mar 2026'
   },
   {
@@ -100,7 +140,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/SUPxZERO/Habitly',
     imageUrl: '/assets/habitly.png',
     category: 'mobile',
-    featured: true,
+    featured: false,
     lastUpdated: 'Mar 2026'
   },
   {
@@ -120,7 +160,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/SUPxZERO/ZeroStore',
     imageUrl: '/assets/zerostore.png',
     category: 'fullstack',
-    featured: true,
+    featured: false,
     lastUpdated: 'May 2026'
   },
   {
@@ -162,26 +202,6 @@ export const projects: Project[] = [
     category: 'mobile',
     featured: false,
     lastUpdated: 'May 2026'
-  },
-  {
-    id: 'mart-2500',
-    title: 'Mart-2500',
-    description: 'JavaScript-based store interface and logic',
-    longDescription: 'A web-based interface for a convenience store or mart, focusing on UI interactions and client-side logic.',
-    problemStatement: 'Creating an intuitive point-of-sale or store interface.',
-    outcome: 'Responsive and interactive store frontend.',
-    yourRole: 'Frontend Developer',
-    techStack: ['JavaScript', 'HTML/CSS', 'Web'],
-    features: [
-      'Product listing',
-      'Interactive cart',
-      'Dynamic updates'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/Mart-2500',
-    imageUrl: 'https://opengraph.githubassets.com/SUPxZERO/Mart-2500',
-    category: 'web',
-    featured: false,
-    lastUpdated: 'Apr 2026'
   },
   {
     id: 'facebookui',
