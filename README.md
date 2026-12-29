@@ -1,75 +1,42 @@
-# React + TypeScript + Vite
+# Seng Sok Ang — Architectural Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal engineering portfolio of **Seng Sok Ang** — Full-Stack Systems Architect & Creative Engineer based in Phnom Penh, Cambodia.
 
-Currently, two official plugins are available:
+Built as an interactive dark-studio architectural showcase pairing a live Three.js WebGL spatial stage with verified case studies across multi-tenant enterprise SaaS, offline-first POS, FinOps platforms, WCAG design token systems, and programmatic motion pipelines.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+- **Framework & Build:** React 19, TypeScript, Vite 6
+- **Styling & Design System:** Tailwind CSS v4 (`@tailwindcss/vite`) with Concrete Obsidian palette tokens (`#0a0b0d` studio canvas, `#eceef2` editorial ink, `#c8ff00` restrained signal accent) and Space Grotesk / Inter / JetBrains Mono / Noto Sans Khmer typography
+- **3D & Motion:** Three.js (isolated vendor chunk), Framer Motion, Lenis smooth scroll
+- **Icons & Tooling:** Lucide React, ESLint 9 flat config (`typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the ESLint configuration
+```bash
+# Install dependencies
+npm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start development server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Verification & Production Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Type-check and build production bundle
+npm run build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Preview production build locally
+npm run preview
+
+# Lint TypeScript & React sources
+npm run lint
 ```
-# Portfolio
-# Portfolio
+
+## Structure
+
+- `src/three/` — Three.js architectural stage, procedural artifacts, camera/scroll choreography, and GPU cleanup
+- `src/data/` — Strictly typed profile, flagship case studies, archive projects, experience, skills, and education data
+- `src/components/` — Editorial HUD, case-study drawers, printable A4 CV modal, and accessible navigation
+- `public/projects/` — Compressed WebP project visuals

@@ -1,63 +1,53 @@
-export interface Education {
-  id: string;
-  institution: string;
-  degree: string;
-  field: string;
-  status: 'In Progress' | 'Completed';
-  startDate: string;
-  endDate?: string;
-  description?: string;
-}
+import type { AchievementItem, EducationItem } from './types';
 
-export interface Achievement {
-  id: string;
-  title: string;
-  organization: string;
-  year: string;
-  description: string;
-  award?: string;
-}
-
-export const education: Education[] = [
+export const education: EducationItem[] = [
   {
-    id: 'norton',
-    institution: 'Norton University - Phnom Penh, Cambodia',
+    id: 'norton-university',
+    institution: 'Norton University',
+    location: 'Phnom Penh, Cambodia',
     degree: 'Bachelor of Science',
     field: 'Computer Science',
     status: 'In Progress',
     startDate: 'Jan 2025',
     endDate: 'Present',
-    description: 'Developing comprehensive expertise in full-stack application architecture, RESTful API design, relational database integration, and modern web application deployment.'
+    description:
+      'Focused on software systems architecture, relational database engineering, distributed web applications, and enterprise HRIS thesis research (NEXHR).',
   },
   {
-    id: 'itc',
-    institution: 'Institute of Technology of Cambodia (ITC) - Phnom Penh, Cambodia',
+    id: 'itc-foundation',
+    institution: 'Institute of Technology of Cambodia (ITC)',
+    location: 'Phnom Penh, Cambodia',
     degree: 'Foundation Program',
     field: 'Computer Science',
     status: 'Completed',
     startDate: 'Jan 2024',
     endDate: 'Oct 2024',
-    description: 'Established a rigorous foundation in core programming concepts, Python, OOP, discrete mathematics, and computational logic.'
+    description:
+      'Completed intensive engineering foundations in Python programming, object-oriented design, discrete mathematics, and computational problem solving.',
   },
   {
-    id: 'highschool',
-    institution: 'HUN SEN KOMPONG CHAM High School - Kompong Cham, Cambodia',
+    id: 'hun-sen-kompong-cham',
+    institution: 'Hun Sen Kompong Cham High School',
+    location: 'Kompong Cham, Cambodia',
     degree: 'High School Diploma',
-    field: 'General Education',
+    field: 'General Science Track',
     status: 'Completed',
-    startDate: 'Jan 2018',
-    endDate: 'Dec 2024',
-    description: 'Completed secondary education with strong academic discipline and self-directed learning habits.'
-  }
+    startDate: '2018',
+    endDate: '2023',
+    description:
+      'Graduated from the general science track with distinction in STEM research competitions and self-directed software development.',
+  },
 ];
 
-export const achievements: Achievement[] = [
+export const achievements: AchievementItem[] = [
   {
-    id: 'stem-2022',
+    id: 'national-stem-gold-2022',
     title: '21st Century Youth Achievement Competition',
-    organization: 'National Level',
+    award: 'Gold Medal',
+    organization: 'National Level · Cambodia',
     year: '2022',
-    description: 'Awarded Gold Medal for developing an innovative project under the theme of STEM and Environmental Applications, demonstrating problem-solving skills and technical innovation.',
-    award: 'Gold Medal'
-  }
+    theme: 'STEM & Environmental Applications',
+    description:
+      'Awarded the National Gold Medal for designing and presenting an original engineering project under the STEM and Environmental Applications track.',
+  },
 ];

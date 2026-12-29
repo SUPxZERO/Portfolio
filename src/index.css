@@ -1,71 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@theme {
+  /* Concrete Obsidian Architectural Palette */
+  --color-obsidian-950: #07080a;
+  --color-obsidian-900: #0a0b0d;
+  --color-obsidian-850: #0f1115;
+  --color-obsidian-800: #15181e;
+  --color-obsidian-700: #222732;
+
+  --color-steel-500: #7c93b0;
+  --color-steel-300: #cad7e6;
+
+  --color-alabaster-100: #eceef2;
+  --color-alabaster-300: #9aa3b2;
+  --color-alabaster-500: #636c7c;
+
+  /* Restrained Acid Chartreuse Signal Accent (active index dot, focus ring, live pulse ONLY) */
+  --color-signal: #c8ff00;
+
+  /* Architectural Typography */
+  --font-display: "Space Grotesk", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html {
-  cursor: none;
-  background-color: #000000;
+@layer base {
+  html {
+    background-color: var(--color-obsidian-900);
+    color: var(--color-alabaster-100);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-obsidian-700) var(--color-obsidian-900);
+  }
+
+  body {
+    background-color: var(--color-obsidian-900);
+    color: var(--color-alabaster-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-obsidian-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  /* Crisp dark architectural scrollbar (Chromium / WebKit) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian-900);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-obsidian-700);
+    border: 2px solid var(--color-obsidian-900);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-steel-500);
+  }
 }
 
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #000000;
-  color: #f1f5f9;
-  line-height: 1.5;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-a, button, input, select, textarea {
-  cursor: none;
-}
-
-/* Magnetic Custom Cursor */
-.custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 20px;
-  height: 20px;
-  background-color: #06b6d4; /* Cyan */
-  box-shadow: 0 0 20px 5px rgba(168, 85, 247, 0.5); /* Purple glow */
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10000;
-  mix-blend-mode: screen;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s, height 0.3s, background-color 0.3s;
-}
-
-.custom-cursor.hovering {
-  width: 80px;
-  height: 80px;
-  background-color: rgba(236, 72, 153, 0.3); /* Pink transparent on hover */
-  border: 1px solid #ec4899;
-}
-
-/* Cinematic Noise Overlay */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Lenis required CSS */
-html.lenis, html.lenis body {
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -85,29 +117,135 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* Typography Overrides for Brutalist Style */
-h1, h2, h3, h4, h5, h6 {
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.85;
+/* Architectural hairline grid & surface utilities */
+@layer utilities {
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, rgb(34 39 50 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(34 39 50 / 0.35) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-arch-grid-fine {
+    background-image:
+      linear-gradient(to right, rgb(34 39 50 / 0.24) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(34 39 50 / 0.24) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .arch-hairline {
+    border-color: var(--color-obsidian-700);
+  }
+
+  .arch-panel {
+    background-color: rgb(15 17 21 / 0.84);
+    border: 1px solid var(--color-obsidian-700);
+    backdrop-filter: blur(12px);
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.text-massive {
-  font-size: clamp(4rem, 15vw, 16rem);
-  font-weight: 800;
-  white-space: nowrap;
+/* Reduced motion accessibility guards */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+/* Clean A4 black-on-white print styles (optimized for CV Modal) */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
 }
 
-::selection {
-  background: #ffffff;
-  color: #000000;
-}
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111318 !important;
+    color-scheme: light !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-::-webkit-scrollbar {
-  display: none;
+  canvas,
+  .no-print,
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  /* When CV modal is mounted, print only the CV sheet cleanly */
+  body:has([data-print-root="cv"]) [data-app-shell="true"] {
+    display: none !important;
+  }
+
+  [data-print-modal-wrapper="cv"] {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-print-root="cv"] {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111318 !important;
+  }
+
+  [data-print-root="cv"] * {
+    color: #111318 !important;
+    background-color: transparent !important;
+    border-color: #d4d8e0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  [data-print-root="cv"] [data-print-muted="true"] {
+    color: #4b5563 !important;
+  }
+
+  [data-print-root="cv"] [data-print-badge="true"] {
+    background-color: #f3f4f6 !important;
+    border: 1px solid #d1d5db !important;
+    color: #111318 !important;
+  }
+
+  [data-print-root="cv"] a {
+    text-decoration: none !important;
+  }
+
+  [data-print-section="true"],
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

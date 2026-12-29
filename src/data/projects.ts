@@ -1,226 +1,373 @@
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  longDescription: string;
-  problemStatement: string;
-  outcome: string;
-  yourRole: string;
-  techStack: string[];
-  features: string[];
-  githubUrl: string;
-  liveUrl?: string;
-  imageUrl: string;
-  category: 'web' | 'mobile' | 'python' | 'fullstack';
-  featured: boolean;
-  lastUpdated: string;
-  metrics?: {
-    users?: number;
-    stars?: number;
-    deployments?: string[];
-  };
-}
+import type { ArchiveProject, FlagshipProject } from './types';
 
-export const projects: Project[] = [
+export const flagshipProjects: FlagshipProject[] = [
+  {
+    id: 'nexhr',
+    indexLabel: '01',
+    artifactId: 'nexhr',
+    title: 'NEXHR',
+    subtitle: 'Enterprise Multi-Tenant HRIS & Cambodia Labor Compliance Platform',
+    category: 'Enterprise SaaS · HRIS · Design Systems',
+    year: '2026',
+    ownership: 'Solo Architect',
+    visibility: 'Thesis & Public Repo',
+    summary:
+      'End-to-end Cambodian HRIS unifying biometric attendance, Labor Law Art. 144 split-overtime computation, four-eyes leave DAG approvals, NSSF/GDT statutory payroll with Typst Khmer payslips, zero-cost local AI CV screening, and a 10-theme WCAG Design Tokens Lab.',
+    problem:
+      'Cambodian enterprises struggle with fragmented spreadsheets for statutory payroll (NSSF, GDT Tax on Salary, Prakas 443 seniority indemnity), night-shift split overtime (22:00–05:00), hardware face-terminal ingestion, and bilingual Khmer/English auditability.',
+    architecture: [
+      'NestJS 11 5-layer Modular Monolith deployed as 1-Image / 3-Process (nexhr-api, BullMQ nexhr-worker, and WSS/TCP nexhr-device-gateway for Timmy TM-AI06F biometric face clocks).',
+      'PostgreSQL 16 with FORCE ROW LEVEL SECURITY, PostGIS geofencing, pgvector semantic search, 69 Prisma tables, 40 enums, decimal.js precision, and WORM SHA-256 hash-chained audit logs.',
+      'Lean Auth (Argon2id, RS256/EdDSA JWT, WebAuthn Passkeys, TOTP, Telegram OTP), zero-API-cost local CV OCR & blind PII scoring (<150ms/CV), and Typst Khmer PDF payslip generation.',
+      'Next.js 15 App Router offline PWA (Serwist + Dexie.js), Orval OpenAPI 3.1 codegen, MapLibre GL + Cloudflare R2 PMTiles, plus standalone Design Tokens Lab exporting CSS, W3C DTCG, and Figma Variables.',
+    ],
+    outcome:
+      'Delivered as a Norton University B.S. Computer Science thesis and solo production-grade reference platform with 30 C4/DFD/ERD/BPMN/UML architectural diagrams and 460/460 passing WCAG 2.1 AA contrast checks.',
+    metrics: [
+      { label: 'Data Model', value: '69 Tables · 40 Enums' },
+      { label: 'Runtime Topology', value: '1-Image / 3-Process' },
+      { label: 'Local CV Scoring', value: '$0 API · <150ms/CV' },
+      { label: 'Design Token Audits', value: '460/460 WCAG AA' },
+    ],
+    techStack: [
+      'NestJS 11',
+      'Next.js 15',
+      'TypeScript',
+      'PostgreSQL 16 (RLS)',
+      'PostGIS',
+      'pgvector',
+      'Prisma 6',
+      'BullMQ & Redis',
+      'Typst PDF',
+      'MapLibre GL',
+      'Orval OpenAPI 3.1',
+      'Cloudflare R2',
+    ],
+    githubUrl: 'https://github.com/SUPxZERO/nexhr-api',
+    secondaryGithubUrl: 'https://github.com/SUPxZERO/nexhr-web',
+    secondaryGithubLabel: 'Web PWA Repo',
+    imageUrl: '/projects/nexhr.webp',
+    secondaryImageUrl: '/projects/nexhr-architecture.webp',
+    accentHex: '#d4dde8',
+  },
+  {
+    id: 'chamnong',
+    indexLabel: '02',
+    artifactId: 'chamnong',
+    title: 'Chamnong (ចំណង)',
+    subtitle: 'Cambodian Digital Wedding Invitation & Offline Gift Ledger SaaS',
+    category: 'Multi-Tenant SaaS · Canvas · Offline PWA',
+    year: '2026',
+    ownership: 'Solo Architect',
+    visibility: 'Public Repo',
+    summary:
+      'Multi-occasion Cambodian celebration SaaS combining personalized bilingual digital invitations, dynamic Telegram/Messenger OG cards, a dual-canvas Khmer Kbach E-Card studio, and a sub-5-second offline-first USD/KHR reception gift ledger.',
+    problem:
+      'Traditional Cambodian weddings rely on static paper invites and error-prone handwritten reception gift books (សៀវភៅចំណងដៃ) where dual-currency USD/KHR tallying breaks down under noisy venue crowds and unreliable cellular connectivity.',
+    architecture: [
+      'Turborepo + pnpm monorepo pairing Next.js 15 (React 19) with a Hono API (@hono/zod-openapi, typed Hono RPC, WebSockets), Prisma, Redis, and PostgreSQL 16 FORCE ROW LEVEL SECURITY.',
+      'Dual HTML5 Canvas engines: custom KhmerCanvasStage particle and Romduol wax-seal renderer alongside a react-konva Kbach photo framer exporting 1080×1920 E-Card PNGs with client-side WebP compression.',
+      'Offline-first Workbox PWA backed by Dexie.js idempotent outbox sync and tamper-evident ledger audit trails engineered for sub-5-second dual-currency reception entry.',
+      '12 modular Cambodian ceremonial themes across 5 event types, dynamic @vercel/og (Satori) social preview cards, zero-cost Leaflet/OSM venue maps, and ExcelJS + Playwright PDF exports.',
+    ],
+    outcome:
+      'Shipped a complete solo multi-tenant personal SaaS with end-to-end Vitest and Playwright verification, zero-cost mapping, and crisp Khmer calligraphic typography.',
+    metrics: [
+      { label: 'Cashier Entry', value: '<5s Offline UX' },
+      { label: 'Theme System', value: '12 KH Templates' },
+      { label: 'E-Card Export', value: '1080×1920 Canvas' },
+      { label: 'Tenant Isolation', value: 'Postgres FORCE RLS' },
+    ],
+    techStack: [
+      'Next.js 15',
+      'Hono OpenAPI',
+      'PostgreSQL 16 (RLS)',
+      'Prisma',
+      'HTML5 Canvas',
+      'react-konva',
+      'Dexie.js & Workbox',
+      'Turborepo',
+      '@vercel/og',
+      'Leaflet OSM',
+      'Framer Motion',
+      'Playwright',
+    ],
+    githubUrl: 'https://github.com/SUPxZERO/chamnong',
+    imageUrl: '/projects/chamnong.webp',
+    accentHex: '#d9c5a0',
+  },
+  {
+    id: 'hyper-pos',
+    indexLabel: '03',
+    artifactId: 'hyper-pos',
+    title: 'Hyper-POS / TRE3POS & Fish Stock OCR',
+    subtitle: 'Offline-First Wholesale ERP, Dual-Currency POS & Khmer Ledger Vision Pipeline',
+    category: 'Commercial ERP · Offline POS · Applied AI OCR',
+    year: '2026',
+    ownership: 'Core Full-Stack Engineer (Collaborative)',
+    visibility: 'Private / Commercial',
+    summary:
+      'Multi-tenant retail and wholesale POS/ERP suite engineered for Cambodian commercial operations (JL Enterprise / Thea Sreyneth Fish), paired with a Python Gemini Vision OCR CLI digitizing handwritten Khmer wet-market stock ledgers.',
+    problem:
+      'High-volume wholesale seafood stalls and multi-branch retailers need continuous touchscreen POS checkout through network blackouts, split-inventory boat-batch tracking, dual-currency USD/KHR reconciliation, full double-entry accounting, and automated ingestion of handwritten paper stock books.',
+    architecture: [
+      'Nuxt 3 + Vue 3 + Pinia + Nitro server backed by a 160-model Prisma 6 / PostgreSQL 16 schema spanning touchscreen POS, wholesale batch logistics, F&B/KDS tables, dynamic approval rules, and full Double-Entry General Ledger (COA, P&L, Balance Sheet, AR/AP, Bank Recon).',
+      'Offline-first Dexie.js + Service Worker outbox with idempotent sync queues, DB-aware connectivity health probing, NBC exchange-rate parity, and client-side Tesseract.js WASM receipt OCR.',
+      'Integrated Telegram Bot receipt dispatch, multi-tier approval routing, Cloudflare R2 storage, ECharts telemetry, and server-side PDFKit / ExcelJS financial exports.',
+      'Companion Python CLI (google-genai Gemini 2.5 Flash + Pydantic + Pillow + OpenPyXL) extracting handwritten Khmer wet-market fish ledgers into formula-preserving multi-sheet Excel workbooks with .5 decimal SOP normalization and cross-day continuity checks.',
+    ],
+    outcome:
+      'Architected the Gen-2 Nuxt/Prisma/Dexie prototype and contributed 182 non-merge commits (250 total) to the collaborative production codebase across offline sync hardening, Telegram workflows, approval rule editors, tenant migrations, and GL failsafes.',
+    metrics: [
+      { label: 'ERP Schema', value: '160 Prisma Models' },
+      { label: 'Direct Contributions', value: '182 Core Commits' },
+      { label: 'Currency Engine', value: 'Dual USD / KHR + GL' },
+      { label: 'OCR Pipeline', value: 'Gemini Vision + WASM' },
+    ],
+    techStack: [
+      'Nuxt 3',
+      'Vue 3 & Pinia',
+      'Nitro',
+      'PostgreSQL 16',
+      'Prisma 6',
+      'Dexie.js Offline',
+      'Tesseract.js WASM',
+      'Python & Gemini Vision',
+      'Pydantic & OpenPyXL',
+      'Telegram Bot API',
+      'ECharts',
+      'Cloudflare R2',
+    ],
+    imageUrl: '/projects/hyper-pos.webp',
+    accentHex: '#c8ff00',
+  },
+  {
+    id: 'sepakam-jl',
+    indexLabel: '04',
+    artifactId: 'sepakam-jl',
+    title: 'SEPAKAM JL Payment & Operations',
+    subtitle: 'Multi-Company Internal FinOps, Approvals, Treasury & WBS Platform',
+    category: 'Enterprise FinOps · Multi-Company Operations',
+    year: '2026',
+    ownership: 'Solo Architect',
+    visibility: 'Private / Commercial',
+    summary:
+      'Unified multi-company operations suite consolidating payment requests, multi-step approval workflows, budgets, bank reconciliation, cash-flow forecasting, payroll batches, IT asset renewals, and Gantt/Kanban WBS tracking under strict PostgreSQL RLS.',
+    problem:
+      'Operating multiple legal entities with ad-hoc chat approvals and disconnected spreadsheets obscures cash-flow visibility, delays bank reconciliation, creates unmonitored SaaS/hardware renewal drift, and lacks verifiable disaster-recovery drills.',
+    architecture: [
+      'Hono + @hono/zod-openapi API exposing 132 strongly-typed OpenAPI endpoints over Prisma 7 (@prisma/adapter-pg, 53 models, 6 migrations) with PostgreSQL 16 FORCE ROW LEVEL SECURITY.',
+      'Better Auth + TOTP 2FA (otpauth), Telegram inline approval bot, Khmer-font PDF generation (pdf-lib + fontkit), ExcelJS + JSZip full-company archive exports, and AES-256 encrypted pg_dump backup/restore drill automation.',
+      'Nuxt 3 SPA + Vue 3 + Tailwind v4 + Reka UI + TanStack Table/Query with openapi-fetch codegen, Schedule-X calendar (.ics leave/holiday sync), Cmd+K command palette, JSON Audit Diff viewer, and full EN/KM localization.',
+      'Zero-flake isolated database integration suite using @electric-sql/pglite (27/27 API tests) paired with 33/33 frontend Vitest specs across all 6 shipped milestones (M0–M5).',
+    ],
+    outcome:
+      'Delivered end-to-end as a solo architect across 6 complete engineering milestones with 60/60 automated test coverage, encrypted DR backup verification, and bilingual EN/KM operations runbooks.',
+    metrics: [
+      { label: 'API Surface', value: '132 OpenAPI Routes' },
+      { label: 'Domain Models', value: '53 Prisma 7 Models' },
+      { label: 'Verified Tests', value: '60/60 PGlite + Vitest' },
+      { label: 'DR Security', value: 'AES-256 pg_dump' },
+    ],
+    techStack: [
+      'Hono OpenAPI',
+      'Nuxt 3 & Vue 3',
+      'Prisma 7',
+      'PostgreSQL 16 (RLS)',
+      'Better Auth & TOTP',
+      'PGlite',
+      'Tailwind v4 & Reka UI',
+      'TanStack Table/Query',
+      'Schedule-X',
+      'pdf-lib & fontkit',
+      'Telegram Bot API',
+      'Docker & Railway',
+    ],
+    schematicType: 'finops',
+    accentHex: '#b8c4d4',
+  },
+  {
+    id: 'bayon-solution',
+    indexLabel: '05',
+    artifactId: 'bayon-solution',
+    title: 'Bayon Solution Studio Showcase',
+    subtitle: 'Multi-Silhouette B2B Brand Studio & Interactive Software Simulator Gallery',
+    category: 'Design Systems · Frontend Craft · Interactive Demos',
+    year: '2026',
+    ownership: 'Lead Systems Architect',
+    visibility: 'Public Repo',
+    summary:
+      'Executive B2B brand studio and interactive architecture gallery comparing 6 distinct design silhouettes and 5 multi-page Khmer variations, complete with 6 ungated live simulators for Cambodian POS, loan, and multi-branch ERP buyers.',
+    problem:
+      'Cambodian SME software buyers rarely trust generic SaaS marketing copy; they need hands-on proof of dual-currency 4,050 ៛ math, PIN-locked void controls, offline queue failover, and thermal receipt ergonomics before booking an engineering consultation.',
+    architecture: [
+      'Zero-framework HTML, Tailwind CSS, vanilla TypeScript/JS, GSAP 3, and Lenis engineered around a shared design-token pipeline (tokens.json / tokens.css / custom preset) compiling 12 distinct targets.',
+      '6 ungated live software simulators: 4-second dual-currency POS counter with PIN-4050 void guard, flat/reducing loan amortization engine, offline Wi-Fi failover drill, Ctrl+K dark branch telemetry mesh, and print-ready Swiss A4 ledger specs.',
+      '2-click vertical fit matcher and keyboard-navigable comparison modals across 6 concept silhouettes and 25 Khmer-first multi-page variation views.',
+      'Strict WCAG 2.1 AA contrast compliance and Khmer-Latin typographic pairing (Kantumruy Pro, Outfit, JetBrains Mono) with tabular numeric precision.',
+    ],
+    outcome:
+      'Shipped a high-craft interactive showcase and policy/verification microsite suite demonstrating domain-specific Cambodian POS and ERP engineering directly in the browser without login gates.',
+    metrics: [
+      { label: 'Design Systems', value: '6 Silhouettes · 5 v2' },
+      { label: 'Compiled Targets', value: '12 Builds · 25 Pages' },
+      { label: 'Live Simulators', value: '6 Ungated Demos' },
+      { label: 'Runtime Overhead', value: 'Zero-Framework JS' },
+    ],
+    techStack: [
+      'HTML5 & Vanilla JS',
+      'Tailwind CSS',
+      'GSAP 3',
+      'Lenis',
+      'Design Tokens JSON',
+      'Khmer Typography',
+      'WCAG 2.1 AA',
+      'Print CSS A4',
+    ],
+    githubUrl: 'https://github.com/SUPxZERO/BayonSolution',
+    imageUrl: '/projects/bayon-solution.webp',
+    accentHex: '#c4d2e0',
+  },
+  {
+    id: 'marketing-hub',
+    indexLabel: '06',
+    artifactId: 'marketing-hub',
+    title: 'MarketingHub & Multi-Brand Social',
+    subtitle: '$0 24/7 Encrypted Cloud Publisher & Multi-Brand Operations Command Center',
+    category: 'Automation · Cloud Ops · Multi-Platform APIs',
+    year: '2026',
+    ownership: 'Lead Systems Architect',
+    visibility: 'Private / Commercial',
+    summary:
+      'Zero-monthly-cost multi-brand publishing engine and editorial calendar synchronizing content planning, encrypted OAuth token dispatch, staggered cloud publishing, and live cross-platform analytics across 3 commercial brands.',
+    problem:
+      'Managing daily campaigns across Meta (Facebook/Instagram), TikTok, YouTube, and Telegram for 3 distinct brands creates fragile manual posting schedules and expensive third-party SaaS lock-in while exposing sensitive OAuth tokens.',
+    architecture: [
+      'Next.js 15 + React 19 + Tailwind v4 control plane backed by local WAL-mode better-sqlite3, node-cron, and ExcelJS reporting.',
+      '$0 24/7 Cloud Scheduler: encrypts OAuth credentials locally with AES-256-GCM, stages media blobs to Supabase Storage, syncs publishing queues to Supabase Postgres, and dispatches via staggered GitHub Actions workers (cloud-worker.mjs) with automatic post-publish media cleanup and local Windows fallback.',
+      'Zero-dependency Node.js Companion Studio (studio/server.mjs), hub-bridge CLI, and PowerShell HyperFrames scaffolder bridging social campaign briefs straight into programmatic video renders.',
+      '3-file Google Apps Script Command Center (UnifiedSyncEngine, CalendarApp, Swimlane Calendar + Motion Kanban + Analytics Matrix) syncing live performance metrics from Meta, TikTok, and YouTube APIs.',
+    ],
+    outcome:
+      'Eliminated recurring SaaS scheduling costs across Bayon Solution, Thea Sreyneth Fish, and MMH Accessories while enforcing encrypted token custody and automated multi-channel cadence.',
+    metrics: [
+      { label: 'Cloud Run Cost', value: '$0 / Month Infra' },
+      { label: 'Token Security', value: 'AES-256-GCM Vault' },
+      { label: 'Active Channels', value: 'Meta · TikTok · YT · TG' },
+      { label: 'Managed Brands', value: '3 Live Workspaces' },
+    ],
+    techStack: [
+      'Next.js 15',
+      'React 19',
+      'SQLite (WAL)',
+      'Supabase Postgres/Storage',
+      'GitHub Actions Cron',
+      'AES-256-GCM',
+      'Meta / TikTok / YouTube APIs',
+      'Telegram Bot API',
+      'Google Apps Script',
+      'Node.js & PowerShell',
+    ],
+    schematicType: 'cloud-pub',
+    accentHex: '#cfd8c0',
+  },
+  {
+    id: 'motion-pipelines',
+    indexLabel: '07',
+    artifactId: 'motion-pipelines',
+    title: 'Programmatic Motion Pipelines',
+    subtitle: 'Deterministic 60fps Code-Driven Commercial Film & Python Audio DSP Engine',
+    category: 'Creative Engineering · 3D · Audio DSP',
+    year: '2026',
+    ownership: 'Creative Technologist (Collaborative)',
+    visibility: 'Private / Commercial',
+    summary:
+      'Code-driven 60fps video production pipelines for Bayon Solution SaaS ads and Thea Sreyneth Fish Khmer reels — replacing manual After Effects timelines with HyperFrames, GSAP 3, Three.js, DOM hit-verification, and broadcast-mastered Python DSP audio.',
+    problem:
+      'High-cadence bilingual commercial reels and pixel-accurate UI product walkthroughs bottleneck manual keyframe editing and suffer from inconsistent cursor targeting, clipped audio loudness, and unrepeatable brand motion.',
+    architecture: [
+      'HyperFrames + GSAP 3 + Three.js deterministic 60fps rendering engine producing vertical 1080×1920 social reels and 16:9 widescreen product films (19 Bayon compositions + 14 TSN Khmer reels).',
+      'Automated DOM bounding-box verification script (verify-cursor-hits.mjs) validating simulated UI cursor clicks against live interactive targets with zero coordinate drift.',
+      'Python audio DSP synthesis stack (NumPy, SciPy, SoundFile, SoXR, Numba) generating procedural SFX, beat-grid JSON synchronization, and synthesized BGM beds paired with Gemini Khmer TTS voiceovers.',
+      'Automated FFmpeg/FFprobe mastering pass enforcing broadcast -14 LUFS integrated loudness normalization and batch inbox/outbox integration with Multi-Brand Social.',
+    ],
+    outcome:
+      'Co-engineered deterministic commercial film pipelines delivering 33+ mastered brand compositions with verifiable cursor accuracy and broadcast-grade audio loudness.',
+    metrics: [
+      { label: 'Render Cadence', value: '60fps Deterministic' },
+      { label: 'Shipped Films', value: '33 Compositions' },
+      { label: 'Audio Mastering', value: '-14 LUFS Loudnorm' },
+      { label: 'Cursor QA Gate', value: '0 DOM Hit Misses' },
+    ],
+    techStack: [
+      'HyperFrames',
+      'Three.js',
+      'GSAP 3',
+      'TypeScript',
+      'Python DSP',
+      'NumPy & SciPy',
+      'SoundFile & SoXR',
+      'FFmpeg Loudnorm',
+      'Gemini Khmer TTS',
+      'DOM Hit QA',
+    ],
+    schematicType: 'motion-dsp',
+    accentHex: '#d8d2c7',
+  },
+];
+
+export const archiveProjects: ArchiveProject[] = [
   {
     id: 'mart-2500',
-    title: 'Mart 2500 (POS System)',
-    description: 'Retail POS system heavily optimized for offline functionality and uninterrupted business operations.',
-    longDescription: 'Architected and deployed a retail POS system heavily optimized for offline functionality, ensuring uninterrupted business operations during network instability. Managed database migrations, local transactional logic, and data syncing protocols to maintain strict data integrity across retail hardware.',
-    problemStatement: 'Ensuring uninterrupted POS business operations during network instability with local-first architecture.',
-    outcome: 'Deployed robust offline-first POS architecture with seamless data syncing and strict data integrity.',
-    yourRole: 'System Architect & Developer',
-    techStack: ['JavaScript', 'HTML/CSS', 'SQLite', 'Web'],
-    features: [
-      'Offline-first functionality',
-      'Local transactional logic',
-      'Data syncing protocols'
-    ],
+    indexLabel: 'A1',
+    title: 'Mart 2500 (Offline POS)',
+    subtitle: 'Local-First Cambodian Retail Checkout Workspace',
+    category: 'Offline POS · SQLite',
+    year: '2025',
+    ownership: 'Solo Architect',
+    visibility: 'Public Repo',
+    summary:
+      'Lightweight offline-first Cambodian convenience store POS featuring rapid KHR checkout, SKU catalog management, customer credit/debt ledger tracking, and resilient local SQLite backups.',
+    techStack: ['JavaScript', 'SQLite', 'HTML5 / CSS3', 'Local Sync'],
     githubUrl: 'https://github.com/SUPxZERO/Mart-2500',
-    imageUrl: '/assets/mart-2500.png',
-    category: 'web',
-    featured: true,
-    lastUpdated: '2025 - Present'
-  },
-  {
-    id: 'num-mea',
-    title: 'Num Mea',
-    description: 'Platform database architecture and support focused on data integrity and fast retrieval workflows.',
-    longDescription: 'Managed the application\'s database architecture, ensuring secure data storage and accurate transactional processing. Troubleshot critical system errors and optimized data retrieval workflows to improve the overall speed and reliability of the platform.',
-    problemStatement: 'Needed secure data storage, accurate transactional processing, and optimized data retrieval for client operations.',
-    outcome: 'Improved overall speed and reliability of the platform with robust data integrity and workflow optimization.',
-    yourRole: 'Technical Support & Database Integrator',
-    techStack: ['Database Architecture', 'SQL', 'System Admin'],
-    features: [
-      'Secure data storage',
-      'Accurate transactional processing',
-      'Optimized data retrieval'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO',
-    imageUrl: '/assets/num_mea.png',
-    category: 'fullstack',
-    featured: true,
-    lastUpdated: '2026 - Present'
-  },
-  {
-    id: 'nkh-webapp',
-    title: 'NKH WebApp',
-    description: 'Full-stack task management application with modern React architecture',
-    longDescription: 'Built a responsive web application for efficient task management using TypeScript and React. Implemented component-based architecture with custom hooks and context for state management.',
-    problemStatement: 'Needed a responsive, modern task management interface for handling complex workflows efficiently',
-    outcome: 'Deployed production-ready application with TypeScript coverage, responsive design across all devices',
-    yourRole: 'Led full-stack development (frontend + architecture)',
-    techStack: ['React', 'TypeScript', 'TailwindCSS'],
-    features: [
-      'Component-based architecture with React hooks',
-      'Type-safe codebase with TypeScript',
-      'Responsive design (mobile, tablet, desktop)'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/NKH_WebApp',
-    imageUrl: '/assets/nkh_webapp.png',
-    category: 'web',
-    featured: true,
-    lastUpdated: 'May 2026'
-  },
-  {
-    id: 'techadvisor',
-    title: 'TechAdvisor',
-    description: 'Python-based automation tool for technical analysis and data processing',
-    longDescription: 'Developed a Python application demonstrating backend engineering and data processing capabilities through automated technical analysis workflows.',
-    problemStatement: 'Required automated system for technical analysis and advisory without manual intervention',
-    outcome: 'Built clean, maintainable Python backend with robust error handling and data processing pipelines',
-    yourRole: 'Solo backend engineer',
-    techStack: ['Python', 'Data Analysis', 'Automation'],
-    features: [
-      'Automated analysis workflows with Python',
-      'Data processing and transformation pipelines',
-      'Clean architecture with error handling'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/TechAdvisor',
-    imageUrl: '/assets/techadvisor.png',
-    category: 'python',
-    featured: false,
-    lastUpdated: 'Mar 2026'
+    imageUrl: '/projects/mart-2500.webp',
   },
   {
     id: 'myboo',
+    indexLabel: 'A2',
     title: 'Myboo',
-    description: 'TypeScript web application showcasing modern frontend development patterns',
-    longDescription: 'A TypeScript-based web application demonstrating frontend engineering best practices and modern UI/UX design patterns.',
-    problemStatement: 'Wanted to showcase modern frontend development practices and interactive component design',
-    outcome: 'Delivered responsive web application with clean TypeScript architecture and polished UX',
-    yourRole: 'Solo full-stack developer',
-    techStack: ['TypeScript', 'React', 'TailwindCSS'],
-    features: [
-      'Interactive user interface with smooth animations',
-      '100% TypeScript for type safety',
-      'Modern CSS with Tailwind utilities'
-    ],
+    subtitle: 'Artisanal Tiramisu & Dessert Storefront',
+    category: 'E-Commerce Frontend · Live',
+    year: '2025',
+    ownership: 'Solo Architect',
+    visibility: 'Public Repo',
+    summary:
+      'Responsive dessert and tiramisu storefront deployed live on Vercel, featuring fast menu search, flavor browsing, responsive cards, and clean TypeScript component architecture.',
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     githubUrl: 'https://github.com/SUPxZERO/Myboo',
     liveUrl: 'https://myboo-indol.vercel.app',
-    imageUrl: '/assets/myboo.png',
-    category: 'web',
-    featured: true,
-    lastUpdated: 'Dec 2025'
+    imageUrl: '/projects/myboo.webp',
   },
   {
-    id: 'habitly',
-    title: 'Habitly',
-    description: 'Mobile habit tracking application built with Dart and Flutter',
-    longDescription: 'A mobile application designed to help users track their daily habits and routines efficiently, featuring an intuitive mobile interface.',
-    problemStatement: 'Need for a clean, mobile-first solution to manage and track personal habits.',
-    outcome: 'Created a cross-platform mobile app with smooth performance.',
-    yourRole: 'Mobile Developer',
-    techStack: ['Dart', 'Flutter', 'Mobile'],
-    features: [
-      'Daily habit tracking',
-      'Progress visualization',
-      'Mobile-first UI design'
+    id: 'web-radar',
+    indexLabel: 'A3',
+    title: 'Web_Radar',
+    subtitle: 'Realtime Geo-Social CRT Radar PWA',
+    category: 'Geolocation PWA · Supabase Realtime',
+    year: '2026',
+    ownership: 'Solo Architect',
+    visibility: 'Public Repo',
+    summary:
+      'Zenly-inspired retro CRT friend-tracking PWA with live geolocation, heading/speed/battery telemetry, ghost vs. precise privacy modes, realtime 1-to-1 chat, 7 Supabase Postgres RLS migrations, and Deno Edge Function VAPID Web Push alerts.',
+    techStack: [
+      'React 18',
+      'TypeScript',
+      'Leaflet',
+      'Supabase RLS & Realtime',
+      'Deno Edge Functions',
+      'Web Push PWA',
     ],
-    githubUrl: 'https://github.com/SUPxZERO/Habitly',
-    imageUrl: '/assets/habitly.png',
-    category: 'mobile',
-    featured: false,
-    lastUpdated: 'Mar 2026'
+    githubUrl: 'https://github.com/SUPxZERO/Web_Radar',
+    schematicType: 'radar',
   },
-  {
-    id: 'zerostore',
-    title: 'ZeroStore',
-    description: 'E-commerce platform backend and frontend integration',
-    longDescription: 'A complete e-commerce solution demonstrating full-stack capabilities including inventory management and user workflows.',
-    problemStatement: 'Creating a seamless shopping experience with robust backend inventory handling.',
-    outcome: 'Functional e-commerce architecture with integrated services.',
-    yourRole: 'Full-stack Developer',
-    techStack: ['JavaScript', 'Web', 'Backend'],
-    features: [
-      'Product catalog management',
-      'User authentication',
-      'Shopping cart functionality'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/ZeroStore',
-    imageUrl: '/assets/zerostore.png',
-    category: 'fullstack',
-    featured: false,
-    lastUpdated: 'May 2026'
-  },
-  {
-    id: 'sims-app',
-    title: 'Sims-app',
-    description: 'PHP-based management system application',
-    longDescription: 'A comprehensive management system application built with PHP, focusing on data processing and administrative workflows.',
-    problemStatement: 'Needed a robust server-side application for data management.',
-    outcome: 'Delivered a structured PHP application with secure data handling.',
-    yourRole: 'Backend Developer',
-    techStack: ['PHP', 'MySQL', 'Backend'],
-    features: [
-      'Administrative dashboard',
-      'Data entity management',
-      'Secure authentication'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/Sims-app',
-    imageUrl: 'https://opengraph.githubassets.com/SUPxZERO/Sims-app',
-    category: 'fullstack',
-    featured: false,
-    lastUpdated: 'Jun 2026'
-  },
-  {
-    id: 'drivingtest',
-    title: 'DrivingTest',
-    description: 'Mobile application for driving test preparation',
-    longDescription: 'A Dart/Flutter mobile application designed to help users prepare for their driving exams with practice tests.',
-    problemStatement: 'Need for accessible mobile preparation materials for driving exams.',
-    outcome: 'Interactive mobile app with quiz mechanics.',
-    yourRole: 'Mobile Developer',
-    techStack: ['Dart', 'Flutter', 'Mobile App'],
-    features: [
-      'Practice quizzes',
-      'Score tracking',
-      'Interactive UI'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/DrivingTest',
-    imageUrl: 'https://opengraph.githubassets.com/SUPxZERO/DrivingTest',
-    category: 'mobile',
-    featured: false,
-    lastUpdated: 'May 2026'
-  },
-  {
-    id: 'facebookui',
-    title: 'facebookUI',
-    description: 'Facebook UI clone for studying complex web layouts',
-    longDescription: 'A detailed replication of the Facebook user interface using pure JavaScript and CSS to master complex responsive layouts.',
-    problemStatement: 'Mastering modern CSS grids, flexbox, and complex UI state management.',
-    outcome: 'Pixel-perfect UI clone with responsive behavior.',
-    yourRole: 'Frontend Developer',
-    techStack: ['JavaScript', 'CSS3', 'HTML5'],
-    features: [
-      'Complex feed layout',
-      'Responsive design',
-      'Interactive UI components'
-    ],
-    githubUrl: 'https://github.com/SUPxZERO/facebookUI',
-    imageUrl: 'https://opengraph.githubassets.com/SUPxZERO/facebookUI',
-    category: 'web',
-    featured: false,
-    lastUpdated: 'Aug 2025'
-  }
 ];

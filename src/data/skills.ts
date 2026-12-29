@@ -1,34 +1,76 @@
-export interface Skill {
-  name: string;
-  level?: string;
-  category: 'technical' | 'soft' | 'languages';
-  icon?: string;
-}
+import type { SkillGroup } from './types';
 
-export const skills: Skill[] = [
-  // Technical Skills
-  { name: 'Laravel / PHP', category: 'technical', icon: '🔴' },
-  { name: 'React / TypeScript', category: 'technical', icon: '⚛️' },
-  { name: 'TailwindCSS', category: 'technical', icon: '🎨' },
-  { name: 'MySQL / Database', category: 'technical', icon: '🐬' },
-  { name: 'Git & GitHub', category: 'technical', icon: '🔧' },
-  { name: 'Linux / Server Admin', category: 'technical', icon: '🐧' },
-  { name: 'Deployment & CI/CD', category: 'technical', icon: '🚀' },
-  
-  // Soft Skills
-  { name: 'Critical Thinking', category: 'soft', icon: '🧠' },
-  { name: 'Problem Solving', category: 'soft', icon: '🧩' },
-  { name: 'Team Collaboration', category: 'soft', icon: '🤝' },
-  { name: 'Communication', category: 'soft', icon: '🗣️' },
-  
-  // Languages
-  { name: 'Khmer', level: 'Native', category: 'languages', icon: '🇰🇭' },
-  { name: 'English', level: 'Professional', category: 'languages', icon: '🇺🇸' },
-  { name: 'French', level: 'Elementary', category: 'languages', icon: '🇫🇷' },
+export const skillGroups: SkillGroup[] = [
+  {
+    id: 'frontend-3d-motion',
+    indexLabel: '01',
+    title: 'Frontend, 3D & Motion',
+    subtitle: 'Interactive web architectures, offline PWAs, WebGL, and programmatic film.',
+    skills: [
+      { name: 'TypeScript', detail: 'Strict end-to-end contracts' },
+      { name: 'Next.js 15 & React 19', detail: 'App Router, RSC, PWAs' },
+      { name: 'Nuxt 3 & Vue 3', detail: 'Pinia, Reka UI, SPA/SSR' },
+      { name: 'Tailwind CSS v3 / v4', detail: 'Design-token presets' },
+      { name: 'Three.js & GLSL Shaders', detail: 'GPU particles & 3D scenes' },
+      { name: 'GSAP 3, Framer Motion & Lenis', detail: 'Scroll choreography' },
+      { name: 'HTML5 Canvas & react-konva', detail: 'Interactive editors & E-Cards' },
+      { name: 'HyperFrames', detail: 'Deterministic 60fps code video' },
+      { name: 'Dexie.js, Serwist & Workbox', detail: 'Offline IndexedDB sync' },
+      { name: 'TanStack Query & Table', detail: 'High-density data grids' },
+      { name: 'MapLibre GL & Leaflet', detail: 'PMTiles & realtime geo-maps' },
+      { name: 'ECharts & Recharts', detail: 'Operational & FinOps telemetry' },
+    ],
+  },
+  {
+    id: 'backend-apis-data',
+    indexLabel: '02',
+    title: 'Backend, APIs & Data',
+    subtitle: 'Multi-tenant PostgreSQL isolation, typed RPC/OpenAPI, OCR, and DSP pipelines.',
+    skills: [
+      { name: 'Node.js & NestJS 11', detail: '5-layer modular monoliths' },
+      { name: 'Hono & Nitro', detail: 'Zod-OpenAPI, RPC, WebSockets' },
+      { name: 'PostgreSQL 16', detail: 'FORCE RLS, PostGIS, pgvector' },
+      { name: 'Prisma 6 / 7 & PGlite', detail: 'Up to 160-model schemas' },
+      { name: 'SQLite (better-sqlite3 WAL)', detail: 'Local-first & POS ledgers' },
+      { name: 'Redis & BullMQ', detail: 'Multi-process queues & pub/sub' },
+      { name: 'Supabase', detail: 'Postgres RLS, Realtime, Deno Edge' },
+      { name: 'OpenAPI 3.1 Codegen', detail: 'Orval & openapi-typescript' },
+      { name: 'Auth & Cryptography', detail: 'Argon2id, RS256/EdDSA, WebAuthn, TOTP, AES-256-GCM' },
+      { name: 'Python & Gemini Vision', detail: 'Pydantic, Pillow, OpenPyXL, NumPy/SciPy DSP' },
+      { name: 'Document & OCR Engines', detail: 'Typst, pdf-lib, ExcelJS, Tesseract.js WASM' },
+      { name: 'Platform Integrations', detail: 'Telegram Bot, Meta, TikTok, YouTube, Apps Script' },
+    ],
+  },
+  {
+    id: 'devops-cloud-verification',
+    indexLabel: '03',
+    title: 'DevOps, Cloud & Verification',
+    subtitle: 'Container topologies, zero-cost cloud runners, automated testing, and media mastering.',
+    skills: [
+      { name: 'Docker & Docker Compose', detail: '1-image / multi-process builds' },
+      { name: 'Railway & Vercel', detail: 'TCP proxies & edge deployment' },
+      { name: 'Cloudflare R2', detail: 'S3 storage & HTTP Range PMTiles' },
+      { name: 'GitHub Actions', detail: 'CI gates & $0 cron cloud workers' },
+      { name: 'Turborepo & pnpm Workspaces', detail: 'Monorepo orchestration' },
+      { name: 'Vitest & Playwright E2E', detail: 'Unit, PGlite DB & browser suites' },
+      { name: 'Biome, ESLint & Knip', detail: 'Static quality & dead-code gates' },
+      { name: 'FFmpeg & FFprobe', detail: '-14 LUFS mastering & media QA' },
+      { name: 'Linux & PowerShell Automation', detail: 'Encrypted DR drills & runners' },
+    ],
+  },
+  {
+    id: 'design-systems-localization',
+    indexLabel: '04',
+    title: 'Design Systems & Localization',
+    subtitle: 'Bilingual Khmer/Latin engineering, accessible token architectures, and technical specs.',
+    skills: [
+      { name: 'W3C DTCG & Figma Variables', detail: 'Multi-theme token exporters' },
+      { name: 'WCAG 2.1 AA Compliance', detail: 'Automated contrast verification' },
+      { name: 'Khmer UX & Typography', detail: 'Kantumruy Pro, Noto Sans Khmer, Moul, U+200B handling' },
+      { name: 'next-intl & @nuxtjs/i18n', detail: 'Seamless EN / KM switching' },
+      { name: 'Dual-Currency FinTech UX', detail: 'USD / KHR parity & tabular-nums' },
+      { name: 'System Architecture Docs', detail: 'C4, DFD, ERD, BPMN & UML specs' },
+      { name: 'Tamper-Evident Governance', detail: 'WORM SHA-256 chains & audit diffs' },
+    ],
+  },
 ];
-
-export const skillCategories = {
-  technical: 'Technical Skills',
-  soft: 'Soft Skills',
-  languages: 'Languages'
-};

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#0a0b0d" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="8" stroke="#22252c" stroke-width="1.25" />
+  <!-- Architectural corner index pixel -->
+  <rect x="49" y="10" width="5" height="5" fill="#c8ff00" />
+  <!-- Geometric S monogram -->
+  <path
+    d="M12.5 22.5H27.5V26.2H16.6V30.4H27.5V43.5H12.5V39.8H23.4V34.1H12.5V22.5Z"
+    fill="#eceef2"
+  />
+  <!-- Geometric A monogram -->
+  <path
+    d="M33.2 43.5L40.4 22.5H45.2L52.4 43.5H48L46.4 38.4H39.2L37.6 43.5H33.2ZM40.4 34.7H45.2L42.8 26.8L40.4 34.7Z"
+    fill="#eceef2"
+  />
+  <!-- Subtle architectural baseline rule -->
+  <line x1="12.5" y1="50" x2="51.5" y2="50" stroke="#2c303a" stroke-width="1.25" />
+</svg>
